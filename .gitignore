@@ -1,0 +1,27 @@
+# Build Output
+/build/
+/build-*/
+/bin/
+/out/
+
+# Build directories
+build/
+build-clang/
+build-vs/
+bin/
+out/
+
+# CMake
+CMakeUserPresets.json
+CMakeSettings.json
+CMakeCache.txt
+CMakeFiles/
+Makefile
+
+# IDE Config
+.vs/
+.vscode/
+.idea/
+
+# Temp Files
+.tmp
