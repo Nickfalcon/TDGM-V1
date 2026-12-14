@@ -1,22 +1,37 @@
 #include <string>
 
-namespace TDGM
+namespace tdgm
 {
+    enum class WindowFlag
+    {
+        RESIZEABLE,
+        FULLSCREEN,
+        BORDERLESS_WINDOWED,
+        VSYNC_HINT
+    };
+
     class Application
     {
-        private:
+    private:
         struct DefultWindowSettings
         {
             int winWidth;
             int winHeight;
-            std::string winName;
+            std::string winTitle;
         };
         DefultWindowSettings defultWindowSettings;
 
-        public:
-        Application(int winX, int winY, std::string winTitle)
+    public:
+        explicit Application(int winX, int winY, std::string winName)
         {
-            defultWindowSettings
+            defultWindowSettings.winWidth = winX;
+            defultWindowSettings.winHeight = winY;
+            defultWindowSettings.winTitle = winName;
         }
-    }
+
+        void Start();
+        void Enter();
+
+        void SetWindowFlag(WindowFlag flag, bool toggle);
+    };
 }
