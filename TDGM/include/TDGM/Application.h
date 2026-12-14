@@ -13,6 +13,7 @@ namespace tdgm
     class Application
     {
     private:
+
         struct DefultWindowSettings
         {
             int winWidth;
@@ -29,6 +30,10 @@ namespace tdgm
             defultWindowSettings.winTitle = winName;
         }
 
+    private:
+        bool isResizeable, isFullscreen, isBorderlessWindowed, isVsyncHint;
+
+    public:
         void Start();
         void Enter();
 
