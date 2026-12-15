@@ -1,7 +1,35 @@
 #include <string>
+#include <chrono>
+#include <iomanip>
+#include <sstream>
+#include <format>
 
 namespace tdgm
 {
+    namespace log
+    {
+        extern std::chrono::steady_clock::time_point startTime;
+
+        void Init();
+        double GetRuntime();
+
+        enum class LogLevels
+        {
+            TRACE,
+            DEBUG,
+            INFO,
+            WARNING,
+            ERROR,
+            FATAL
+        };
+
+        inline LogLevels logLevel = LogLevels::TRACE;
+
+        std::string LogToString(LogLevels level);
+
+        void CallLog(LogLevels level, std::string message);
+    }
+
     enum class WindowFlag
     {
         RESIZEABLE,
@@ -28,15 +56,17 @@ namespace tdgm
             defultWindowSettings.winWidth = winX;
             defultWindowSettings.winHeight = winY;
             defultWindowSettings.winTitle = winName;
-        }
 
+            log::Init();
+        }
+        
     private:
-        bool isResizeable, isFullscreen, isBorderlessWindowed, isVsyncHint;
+        bool isResizeable = false, isFullscreen = false, isBorderlessWindowed = false, isVsyncHint = false;
 
     public:
         void Start();
         void Enter();
 
         void SetWindowFlag(WindowFlag flag, bool toggle);
-    };
+    };    
 }
