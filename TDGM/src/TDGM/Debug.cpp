@@ -8,9 +8,9 @@
 #undef ERROR
 #endif
 
-void tdgm::debug::Assert(const char* condition, const char* message)
+void tdgm::debug::Assert(const char* condition, const char* message, const char* file, int line)
 {
-    std::string error = "Assertion Failed!\n" "Condition: " + std::string(condition) + "\nMessage: " + std::string(message);
+    std::string error = "Assertion Failed!\n" "Condition: " + std::string(condition) + "\nMessage: " + std::string(message) + "\nFile: " + std::string(file) + "\nLine: " + std::to_string(line);
 
     tdgm::log::CallLog(tdgm::log::LogLevels::FATAL, error);
 

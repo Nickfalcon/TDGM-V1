@@ -3,10 +3,8 @@
 
 void ApplicationLoop()
 {
-  while (!WindowShouldClose())
-  {
-    BeginDrawing();
-    ClearBackground(BLANK);
-    EndDrawing();
-  }
+  BeginDrawing();
+  ClearBackground(BLANK);
+  EndDrawing();
+
 }

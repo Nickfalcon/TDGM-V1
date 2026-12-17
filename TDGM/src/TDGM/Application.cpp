@@ -1,11 +1,11 @@
 #include "raylib.h"
 #include "TDGM/Application.h"
 
-std::chrono::steady_clock::time_point tdgm::log::startTime;
-
 void tdgm::Application::Start()
 {
     InitWindow(defultWindowSettings.winWidth, defultWindowSettings.winHeight, defultWindowSettings.winTitle.c_str());
+
+    log::Init();
 } 
 void tdgm::Application::Enter()
 {

@@ -30,13 +30,13 @@ namespace tdgm
     public:
         explicit Application(int winX, int winY, std::string winName)
         {
-            log::logOutputOptions = log::LogOutputOptions::BOTH;
-
             defultWindowSettings.winWidth = winX;
             defultWindowSettings.winHeight = winY;
             defultWindowSettings.winTitle = winName;
-
-            log::Init();
+        }
+        ~ Application()
+        {
+            log::Shutdown();
         }
         
     private:

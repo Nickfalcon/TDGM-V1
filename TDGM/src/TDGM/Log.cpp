@@ -2,13 +2,14 @@
 #include <ctime>
 #include <sstream>
 #include <iomanip>
-#include <format>
 #include <iostream>
 #include <filesystem>
 #include <fstream>
+#include <format>
 #include "raylib.h"
 #include "TDGM/Log.h"
 
+std::chrono::steady_clock::time_point tdgm::log::startTime;
 std::ofstream tdgm::log::logFile;
 
 void tdgm::log::Init()
