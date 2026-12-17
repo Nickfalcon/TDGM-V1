@@ -1,35 +1,10 @@
+#pragma once
 #include <string>
 #include <chrono>
-#include <iomanip>
-#include <sstream>
-#include <format>
+#include "TDGM/Log.h"
 
 namespace tdgm
 {
-    namespace log
-    {
-        extern std::chrono::steady_clock::time_point startTime;
-
-        void Init();
-        double GetRuntime();
-
-        enum class LogLevels
-        {
-            TRACE,
-            DEBUG,
-            INFO,
-            WARNING,
-            ERROR,
-            FATAL
-        };
-
-        inline LogLevels logLevel = LogLevels::TRACE;
-
-        std::string LogToString(LogLevels level);
-
-        void CallLog(LogLevels level, std::string message);
-    }
-
     enum class WindowFlag
     {
         RESIZEABLE,
@@ -41,7 +16,7 @@ namespace tdgm
     class Application
     {
     private:
-
+        // Only used at the start of the program
         struct DefultWindowSettings
         {
             int winWidth;

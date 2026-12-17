@@ -1,0 +1,19 @@
+#pragma once
+
+namespace tdgm::debug
+{
+  inline bool isDebugEnabled = true; // Disables / enables this code. NOT related to build modes
+  inline bool showAssertDialog = true;
+
+  void Assert(const char* condition, const char* message);
+}
+
+// TDGM assert macro --- i have no idea how this works :(
+
+#define TDGM_ASSERT(condition, message) do         \
+{                                                  \
+  if (tdgm::debug::isDebugEnabled && !(condition)) \
+  {                                                \
+  tdgm::debug::Assert(#condition, message);        \
+  }                                                \
+} while (false)
