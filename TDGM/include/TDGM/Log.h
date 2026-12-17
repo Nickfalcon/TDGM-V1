@@ -1,16 +1,28 @@
 #pragma once
-
 #include <chrono>
 #include <string>
+#include <fstream>
 
 namespace tdgm::log
     {
         inline bool isEnabled = true;
-
         extern std::chrono::steady_clock::time_point startTime;
 
         void Init();
         double GetRuntime();
+
+        enum class LogOutputOptions
+        {
+            CONSOLE,
+            FILE,
+            BOTH
+        };
+
+        inline LogOutputOptions logOutputOptions = LogOutputOptions::BOTH;
+
+        extern std::ofstream logFile;
+
+        void Shutdown();
 
         enum class LogLevels
         {

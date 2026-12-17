@@ -11,11 +11,8 @@ void tdgm::Application::Enter()
 {
     while (!WindowShouldClose())
     {
-        BeginDrawing();
-        ClearBackground(BLANK);
-        EndDrawing();
+        ApplicationLoop();
     }
-
     CloseWindow();
 }
 
