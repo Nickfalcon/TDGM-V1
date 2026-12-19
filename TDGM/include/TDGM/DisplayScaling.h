@@ -24,4 +24,6 @@ namespace tdgm::display
 
     void SetScalingResolution(int width, int height);
     ScalingResolution GetScalingResolution();
+
+    void UpdateScalingWhenReSized(bool forceUpdate = false);
 }
