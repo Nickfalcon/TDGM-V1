@@ -38,6 +38,13 @@ void tdgm::display::SetScalingResolution(int width, int height)
 {
     scalingResolution.width = width;
     scalingResolution.height = height;
+
+    if (displayRenderTexture.id != 0)
+    {
+        UnloadRenderTexture(displayRenderTexture);
+        displayRenderTexture = LoadRenderTexture(scalingResolution.width, scalingResolution.height);
+        UpdateScaling(true);
+    }
 }
 
 tdgm::display::ScalingResolution tdgm::display::GetScalingResolution()
@@ -83,11 +90,22 @@ void tdgm::display::UpdateScaling(bool forceUpdate)
 
 void tdgm::display::BeginScaling()
 {
+    if (currentDisplayScalingMode == tdgm::display::DisplayScalingModes::DIRECT_RENDERING)
+    {
+        return;
+    }
+    
     BeginTextureMode(displayRenderTexture);
+    ClearBackground(BLANK);
 }
 
-void tdgm::display::RenderScaling()
+void tdgm::display::EndScaling()
 {
+    if (currentDisplayScalingMode == tdgm::display::DisplayScalingModes::DIRECT_RENDERING)
+    {
+        return;
+    }
+
     EndTextureMode();
     DrawTexturePro(displayRenderTexture.texture, sourceRec, destRec, {0, 0}, 0.0f, WHITE);
 }

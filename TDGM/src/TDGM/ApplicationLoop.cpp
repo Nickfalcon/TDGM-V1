@@ -6,15 +6,28 @@ void ApplicationLoop()
 {
   // Update
   tdgm::display::UpdateScaling();
+  UpdateApp();
+
+  // Begin drawing
   BeginDrawing();
+  ClearBackground(BLACK);
+
   tdgm::display::BeginScaling();
 
-  // Draw
-  ClearBackground(BLACK);
-  DrawCircle(100, 100, 20, RED);
+  // Game drawing
+  RenderApp();
 
-
-  tdgm::display::RenderScaling();
+  // Finish scaling
+  tdgm::display::EndScaling();
   EndDrawing();
 
+}
+
+void UpdateApp()
+{
+}
+
+void RenderApp()
+{
+  DrawCircle(100, 100, 40, RED);
 }

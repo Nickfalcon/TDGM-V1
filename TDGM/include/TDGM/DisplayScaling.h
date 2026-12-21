@@ -25,5 +25,5 @@ namespace tdgm::display
 
     void UpdateScaling(bool forceUpdate = false);
     void BeginScaling();
-    void RenderScaling();
+    void EndScaling();
 }
