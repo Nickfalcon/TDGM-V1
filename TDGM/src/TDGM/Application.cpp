@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "TDGM/Application.h"
 
+
 void tdgm::Application::Start()
 {
     InitWindow(defultWindowSettings.winWidth, defultWindowSettings.winHeight, defultWindowSettings.winTitle.c_str());

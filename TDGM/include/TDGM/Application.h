@@ -4,6 +4,7 @@
 #include "TDGM/Log.h"
 #include "TDGM/Debug.h"
 #include "TDGM/ApplicationLoop.h"
+#include "TDGM/DisplayScaling.h"
 
 namespace tdgm
 {

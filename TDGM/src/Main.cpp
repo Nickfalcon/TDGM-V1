@@ -11,7 +11,12 @@ int main()
     tdgm::log::CallLog(tdgm::log::LogLevels::TRACE, "Engine started");
     tdgm::log::CallLog(tdgm::log::LogLevels::WARNING, "Test");
     game.SetWindowFlag(tdgm::WindowFlag::RESIZEABLE, true);
-    TDGM_ASSERT(2 == 1, "TEST");
+    //TDGM_ASSERT(2 == 1, "TEST");
+
+    tdgm::display::SetScalingResolution(1920, 1080);
+    tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingModes::STRETCH_TO_FILL);
+    
+
     game.Enter();
 
     return 0;

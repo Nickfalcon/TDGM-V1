@@ -20,10 +20,10 @@ namespace tdgm::display
         int height;
     };
 
-    //static ScalingResolution scalingResolution;
-
     void SetScalingResolution(int width, int height);
     ScalingResolution GetScalingResolution();
 
-    void UpdateScalingWhenReSized(bool forceUpdate = false);
+    void UpdateScaling(bool forceUpdate = false);
+    void BeginScaling();
+    void RenderScaling();
 }
