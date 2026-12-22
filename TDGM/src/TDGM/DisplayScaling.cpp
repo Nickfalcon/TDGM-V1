@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "TDGM/DisplayScaling.h"
 #include "raylib.h"
 
@@ -15,6 +16,7 @@ void tdgm::display::SetDisplayScalingMode(DisplayScalingModes disSM)
     if (displayRenderTexture.id != 0)
     {
         UnloadRenderTexture(displayRenderTexture);
+        displayRenderTexture = {};
     }
 
     if (disSM == DisplayScalingModes::DIRECT_RENDERING)
@@ -63,22 +65,51 @@ void tdgm::display::UpdateScaling(bool forceUpdate)
         switch (currentDisplayScalingMode)
         {
             case tdgm::display::DisplayScalingModes::DIRECT_RENDERING: // Renders directly to the window (the defult option)
+            {
+
+            }
             break;
 
             case tdgm::display::DisplayScalingModes::FILL_AND_CROP: // Fits the image while preserving aspect ratio
+            {
+                
+                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+
+                float maxScale = std::max(scaleX, scaleY);
+
+                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * maxScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * maxScale) / 2, static_cast<float>(displayRenderTexture.texture.width * maxScale), static_cast<float>(displayRenderTexture.texture.height * maxScale)};
             
+            }
             break;
 
-            case tdgm::display::DisplayScalingModes::FIT_ASPECT_RATIO: // Fills the window, cropping excess content
-            
+            case tdgm::display::DisplayScalingModes::FIT_ASPECT_RATIO: // Fills the window, cropping excess content (letterboxing)
+            {
+                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+
+                float minScale = std::min(scaleX, scaleY);
+
+                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
+            }
             break;
 
             case tdgm::display::DisplayScalingModes::INTEGER_SCALING: // Scales using whole-number multipliers
-            
+            {
+                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+
+                float minScale = std::max(1, static_cast<int>(std::min(scaleX, scaleY)));
+
+                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
+           
+            }
             break;
 
             case tdgm::display::DisplayScalingModes::STRETCH_TO_FILL: // Stretches the image to fill the window
-            destRec = {0, 0, static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())};
+            {
+                destRec = {0, 0, static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())};
+            }
             break;
         }
     }

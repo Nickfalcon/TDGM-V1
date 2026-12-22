@@ -14,7 +14,7 @@ int main()
     //TDGM_ASSERT(2 == 1, "TEST");
 
     tdgm::display::SetScalingResolution(1920, 1080);
-    tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingModes::STRETCH_TO_FILL);
+    tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingModes::INTEGER_SCALING);
     
 
     game.Enter();

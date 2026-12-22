@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "TDGM/Application.h"
+#include "TDGM/DisplayScaling.h"
 
 
 void tdgm::Application::Start()
@@ -12,7 +13,22 @@ void tdgm::Application::Enter()
 {
     while (!WindowShouldClose())
     {
-        ApplicationLoop();
+        // Update
+        tdgm::display::UpdateScaling();
+        UpdateApp();
+
+        // Begin drawing
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        tdgm::display::BeginScaling();
+
+        // Game drawing
+        RenderApp();
+
+        // Finish scaling
+        tdgm::display::EndScaling();
+        EndDrawing();
     }
     CloseWindow();
 }
