@@ -23,7 +23,18 @@ namespace tdgm::display
     void SetScalingResolution(int width, int height);
     ScalingResolution GetScalingResolution();
 
+    enum class ScalingFilter
+    {
+        POINT, // Good for pixel art games
+        BILINEAR // Good for standard 2D / 3D games
+    };
+
+    void SetScalingFilter(ScalingFilter filter);
+    ScalingFilter GetScalingFilter();
+
     void UpdateScaling(bool forceUpdate = false);
     void BeginScaling();
     void EndScaling();
+
+    void ShutDownScaling();
 }

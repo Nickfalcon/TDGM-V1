@@ -35,17 +35,16 @@ namespace tdgm
             defultWindowSettings.winHeight = winY;
             defultWindowSettings.winTitle = winName;
         }
-        ~ Application()
-        {
-            log::Shutdown();
-        }
+        ~Application() = default;
         
     private:
         bool isResizeable = false, isFullscreen = false, isBorderlessWindowed = false, isVsyncHint = false;
 
+        inline static bool shouldExit = false;
     public:
         void Start();
         void Enter();
+        static void Exit();
 
         void SetWindowFlag(WindowFlag flag, bool toggle);
     };    

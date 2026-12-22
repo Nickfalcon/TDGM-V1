@@ -15,7 +15,7 @@ int main()
 
     tdgm::display::SetScalingResolution(1920, 1080);
     tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingModes::INTEGER_SCALING);
-    
+    tdgm::display::SetScalingFilter(tdgm::display::ScalingFilter::POINT);
 
     game.Enter();
 
