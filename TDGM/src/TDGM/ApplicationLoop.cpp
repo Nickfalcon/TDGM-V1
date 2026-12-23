@@ -5,11 +5,12 @@
 
 void UpdateApp()
 {
-  tdgm::Application::Exit();
+
 }
 
 void RenderApp()
 {
   ClearBackground(GREEN);
+  DrawRectangle(1, 1, 100, 100, BLUE);
   DrawCircle(100, 100, 40, RED);
 }
