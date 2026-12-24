@@ -77,26 +77,26 @@ void tdgm::log::Shutdown()
     }
 }
 
-std::string tdgm::log::LogToString(LogLevels level)
+std::string tdgm::log::LogToString(LogLevel level)
 {
     switch (level)
     {
-    case LogLevels::TRACE:
+    case LogLevel::TRACE:
         return "TRACE";
         break;
-    case LogLevels::DEBUG:
+    case LogLevel::DEBUG:
         return "DEBUG";
         break;
-    case LogLevels::INFO:
+    case LogLevel::INFO:
         return "INFO";
         break;
-    case LogLevels::WARNING:
+    case LogLevel::WARNING:
         return "WARNING";
         break;
-    case LogLevels::ERROR:
+    case LogLevel::ERROR:
         return "ERROR";
         break;
-    case LogLevels::FATAL:
+    case LogLevel::FATAL:
         return "FATAL";
         break;
     }
@@ -104,7 +104,35 @@ std::string tdgm::log::LogToString(LogLevels level)
     return "UNKOWN";
 }
 
-void tdgm::log::CallLog(LogLevels level, std::string message)
+static const char* LevelColour(tdgm::log::LogLevel levels)
+{
+    using enum tdgm::log::LogLevel;
+
+    switch (levels)
+    {
+        case TRACE: 
+            return "\033[90m"; // Grey
+
+        case DEBUG: 
+            return "\033[36m"; // Cyan
+
+        case INFO:    
+            return "\033[32m"; // Green
+
+        case WARNING: 
+            return "\033[33m"; // Yellow
+        
+        case ERROR:
+            return "\033[31m"; // Red
+
+        case FATAL: 
+            return "\033[97;41m"; // White on red
+    }
+
+    return "";
+}
+
+void tdgm::log::CallLog(LogLevel level, std::string message, std::source_location location)
 {
     if (!isEnabled)
     {
@@ -130,11 +158,13 @@ void tdgm::log::CallLog(LogLevels level, std::string message)
     std::ostringstream timeStream;
     timeStream << std::put_time(&localTime, "%H:%M:%S");
 
-    std::string formattedMessage = std::format("[LOG] [{}] [{:.3f}s] [{}] >> {}\n", timeStream.str(), runtime, LogToString(level), message);
+    std::string fileName = std::filesystem::path(location.file_name()).filename().string();
+
+    std::string formattedMessage = std::format("[LOG] [{}] [{:.3f}s] [{}] [{}:{}] >> {}\n", timeStream.str(), runtime, LogToString(level), fileName, location.line(), message);
 
     if (logOutputOptions == LogOutputOptions::CONSOLE || logOutputOptions == LogOutputOptions::BOTH)
     {
-        std::cout << formattedMessage;
+        std::cout << LevelColour(level) << formattedMessage << "\033[0m";
     }
 
     if (logOutputOptions == LogOutputOptions::FILE || logOutputOptions == LogOutputOptions::BOTH)

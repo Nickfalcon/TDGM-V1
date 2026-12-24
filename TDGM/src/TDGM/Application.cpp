@@ -8,16 +8,18 @@ void tdgm::Application::Start()
 {
     log::Init();
 
-    TDGM_ASSERT(defultWindowSettings.winWidth > 0 && defultWindowSettings.winHeight > 0, "Window dimensions must be greater than zero");
+    TDGM_ASSERT(defaultWindowSettings.winWidth > 0 && defaultWindowSettings.winHeight > 0, "Window dimensions must be greater than zero");
     
-    InitWindow(defultWindowSettings.winWidth, defultWindowSettings.winHeight, defultWindowSettings.winTitle.c_str());
+    InitWindow(defaultWindowSettings.winWidth, defaultWindowSettings.winHeight, defaultWindowSettings.winTitle.c_str());
 
     TDGM_ASSERT(IsWindowReady(), "Failed to initialize the application window");
-    tdgm::log::CallLog(tdgm::log::LogLevels::INFO, std::format("Application has been started and log has been initialized with window size: {}x{}, named: {}", defultWindowSettings.winWidth, defultWindowSettings.winHeight, defultWindowSettings.winTitle));
+    tdgm::log::CallLog(tdgm::log::LogLevel::INFO, std::format("Application has been started and log has been initialized with window size: {}x{}, named: {}", defaultWindowSettings.winWidth, defaultWindowSettings.winHeight, defaultWindowSettings.winTitle));
 } 
 void tdgm::Application::Enter()
 {
-    tdgm::log::CallLog(tdgm::log::LogLevels::DEBUG, "Application has been entered");
+    TDGM_ASSERT(IsWindowReady(), "Call Start() before Enter()");
+
+    tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, "Application has been entered");
     while (!WindowShouldClose() && !shouldExit)
     {
         // Update
@@ -43,16 +45,17 @@ void tdgm::Application::Enter()
         EndDrawing();
     }
 
-    tdgm::log::CallLog(tdgm::log::LogLevels::INFO, "Application shuting down");
+    tdgm::log::CallLog(tdgm::log::LogLevel::INFO, "Application shutting down");
 
     tdgm::display::ShutDownScaling();
-    tdgm::log::Shutdown();
     CloseWindow();
+    tdgm::log::Shutdown();
 }
 
 void tdgm::Application::Exit()
 {
     shouldExit = true;
+    tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, "Exit requested");
 }
 
 void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
@@ -82,7 +85,7 @@ void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
                     isBorderlessWindowed = false;
                 }
             }
-            tdgm::log::CallLog(tdgm::log::LogLevels::DEBUG, std::format("BORDERLESS_WINDOWED set to: {}", toggle));
+            tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("BORDERLESS_WINDOWED set to: {}", toggle));
             break;
 
         case WindowFlag::FULLSCREEN:
@@ -111,10 +114,10 @@ void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
 
             if (IsWindowFullscreen() != toggle)
             {
-                tdgm::log::CallLog(tdgm::log::LogLevels::WARNING, "Fullscreen state does not match the requested state");
+                tdgm::log::CallLog(tdgm::log::LogLevel::WARNING, "Fullscreen state does not match the requested state");
             }
 
-            tdgm::log::CallLog(tdgm::log::LogLevels::DEBUG, std::format("FULLSCREEN set to: {}", IsWindowFullscreen()));
+            tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("FULLSCREEN set to: {}", IsWindowFullscreen()));
             break;
 
         case WindowFlag::RESIZEABLE:
@@ -129,10 +132,10 @@ void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
 
             if (IsWindowState(FLAG_WINDOW_RESIZABLE) != toggle)
             {
-                tdgm::log::CallLog(tdgm::log::LogLevels::WARNING, "Resizeable state does not match the requested state");
+                tdgm::log::CallLog(tdgm::log::LogLevel::WARNING, "Resizeable state does not match the requested state");
             }
 
-            tdgm::log::CallLog(tdgm::log::LogLevels::DEBUG, std::format("RESIZEABLE set to: {}", IsWindowState(FLAG_WINDOW_RESIZABLE)));
+            tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("RESIZEABLE set to: {}", IsWindowState(FLAG_WINDOW_RESIZABLE)));
             break;
 
         case WindowFlag::VSYNC_HINT:
@@ -147,10 +150,10 @@ void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
 
             if (IsWindowState(FLAG_VSYNC_HINT) != toggle)
             {
-                tdgm::log::CallLog(tdgm::log::LogLevels::WARNING, "vsync_hint state does not match the requested state");
+                tdgm::log::CallLog(tdgm::log::LogLevel::WARNING, "vsync_hint state does not match the requested state");
             }
 
-            tdgm::log::CallLog(tdgm::log::LogLevels::DEBUG, std::format("VSYNC_HINT set to: {}", IsWindowState(FLAG_VSYNC_HINT)));
+            tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("VSYNC_HINT set to: {}", IsWindowState(FLAG_VSYNC_HINT)));
             break;
     }
 }

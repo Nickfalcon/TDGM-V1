@@ -20,20 +20,20 @@ namespace tdgm
     {
     private:
         // Only used at the start of the program
-        struct DefultWindowSettings
+        struct DefaultWindowSettings
         {
             int winWidth;
             int winHeight;
             std::string winTitle;
         };
-        DefultWindowSettings defultWindowSettings;
+        DefaultWindowSettings defaultWindowSettings;
 
     public:
         explicit Application(int winX, int winY, std::string winName)
         {
-            defultWindowSettings.winWidth = winX;
-            defultWindowSettings.winHeight = winY;
-            defultWindowSettings.winTitle = winName;
+            defaultWindowSettings.winWidth = winX;
+            defaultWindowSettings.winHeight = winY;
+            defaultWindowSettings.winTitle = winName;
         }
         ~Application() = default;
         

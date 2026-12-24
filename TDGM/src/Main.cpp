@@ -8,6 +8,8 @@ int main()
     game.Start();
 
     game.SetWindowFlag(tdgm::WindowFlag::BORDERLESS_WINDOWED, true);
+    tdgm::display::SetScalingResolution(320, 180);
+    tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingMode::FIT_ASPECT_RATIO);
 
     game.Enter();
 

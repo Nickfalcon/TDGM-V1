@@ -2,7 +2,7 @@
 
 namespace tdgm::display
 {
-    enum class DisplayScalingModes
+    enum class DisplayScalingMode
     {
         DIRECT_RENDERING,
         FIT_ASPECT_RATIO,
@@ -11,8 +11,8 @@ namespace tdgm::display
         INTEGER_SCALING
     };
 
-    void SetDisplayScalingMode(DisplayScalingModes disSM);
-    DisplayScalingModes GetDisplayScalingMode();
+    void SetDisplayScalingMode(DisplayScalingMode disSM);
+    DisplayScalingMode GetDisplayScalingMode();
     
     struct ScalingResolution
     {

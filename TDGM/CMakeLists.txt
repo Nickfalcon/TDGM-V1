@@ -53,7 +53,7 @@ add_library(rlimgui STATIC
 )
 
 target_include_directories(rlimgui PUBLIC
-    thirdparty/rlImGui8
+    thirdparty/rlImGui
 )
 
 target_link_libraries(rlimgui PUBLIC
