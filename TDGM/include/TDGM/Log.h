@@ -12,14 +12,14 @@ namespace tdgm::log
     void Init();
     double GetRuntime();
 
-    enum class LogOutputOptions
+    enum class LogOutput
     {
         CONSOLE,
         FILE,
         BOTH
     };
 
-    inline LogOutputOptions logOutputOptions = LogOutputOptions::BOTH;
+    inline LogOutput logOutput = LogOutput::BOTH;
 
     extern std::ofstream logFile;
 

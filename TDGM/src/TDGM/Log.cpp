@@ -21,7 +21,7 @@ void tdgm::log::Init()
         return;
     }
 
-    if (logOutputOptions == LogOutputOptions::FILE || logOutputOptions == LogOutputOptions::BOTH)
+    if (logOutput == LogOutput::FILE || logOutput == LogOutput::BOTH)
     {
         std::filesystem::path logDirectory = std::filesystem::path(GetApplicationDirectory()) / "logs";
         std::error_code errorCode;
@@ -38,8 +38,13 @@ void tdgm::log::Init()
         auto now = std::chrono::system_clock::now();
         std::time_t currentTime = std::chrono::system_clock::to_time_t(now);
         std::tm localTime{};
-        localtime_s(&localTime, &currentTime);
 
+        #ifdef _WIN32
+            localtime_s(&localTime, &currentTime);
+        #else
+            localtime_r(&currentTime, &localTime);
+        #endif
+        
         std::ostringstream fileName;
 
         fileName << "LOG_" << std::put_time(&localTime, "%d-%m-%Y_%H-%M-%S") << ".log";
@@ -101,7 +106,7 @@ std::string tdgm::log::LogToString(LogLevel level)
         break;
     }
 
-    return "UNKOWN";
+    return "UNKNOWN";
 }
 
 static const char *LevelColour(tdgm::log::LogLevel level)
@@ -153,7 +158,12 @@ void tdgm::log::CallLog(LogLevel level, std::string message, std::source_locatio
     std::time_t currentTime = std::chrono::system_clock::to_time_t(systemNow);
 
     std::tm localTime{};
-    localtime_s(&localTime, &currentTime);
+
+    #ifdef _WIN32
+        localtime_s(&localTime, &currentTime);
+    #else
+        localtime_r(&currentTime, &localTime);
+    #endif
 
     std::ostringstream timeStream;
     timeStream << std::put_time(&localTime, "%H:%M:%S");
@@ -162,12 +172,12 @@ void tdgm::log::CallLog(LogLevel level, std::string message, std::source_locatio
 
     std::string formattedMessage = std::format("[LOG] [{}] [{:.3f}s] [{}] [{}:{}] >> {}\n", timeStream.str(), runtime, LogToString(level), fileName, location.line(), message);
 
-    if (logOutputOptions == LogOutputOptions::CONSOLE || logOutputOptions == LogOutputOptions::BOTH)
+    if (logOutput == LogOutput::CONSOLE || logOutput == LogOutput::BOTH)
     {
         std::cout << LevelColour(level) << formattedMessage << "\033[0m";
     }
 
-    if (logOutputOptions == LogOutputOptions::FILE || logOutputOptions == LogOutputOptions::BOTH)
+    if (logOutput == LogOutput::FILE || logOutput == LogOutput::BOTH)
     {
         if (logFile.is_open())
         {

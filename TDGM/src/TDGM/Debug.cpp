@@ -1,13 +1,17 @@
 #include "TDGM/Debug.h"
 #include "TDGM/Log.h"
 
-#include <Windows.h>
 #include <string>
 #include <cstdlib>
 
-// Stop assert macro from clashing with the LogLevel enums
-#ifdef ERROR
-#undef ERROR
+#ifdef _WIN32
+  #include <Windows.h>
+
+  // Stop assert macro from clashing with the LogLevel enums
+  #ifdef ERROR
+  #undef ERROR
+  #endif
+
 #endif
 
 void tdgm::debug::Assert(const char* condition, const char* message, const char* file, int line)
@@ -18,7 +22,9 @@ void tdgm::debug::Assert(const char* condition, const char* message, const char*
 
     if (showAssertDialog)
     {
-      MessageBoxA(nullptr, error.c_str(), "TDGM Fatal Assertion", MB_OK | MB_ICONERROR);
+      #ifdef _WIN32
+        MessageBoxA(nullptr, error.c_str(), "TDGM Fatal Assertion", MB_OK | MB_ICONERROR);
+      #endif
     }
     
     std::abort();

@@ -131,10 +131,10 @@ void tdgm::Application::SetWindowFlag(WindowFlag flag, bool toggle)
 
         if (IsWindowState(FLAG_WINDOW_RESIZABLE) != toggle)
         {
-            tdgm::log::CallLog(tdgm::log::LogLevel::WARNING, "Resizeable state does not match the requested state");
+            tdgm::log::CallLog(tdgm::log::LogLevel::WARNING, "Resizable state does not match the requested state");
         }
 
-        tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("RESIZEABLE set to: {}", IsWindowState(FLAG_WINDOW_RESIZABLE)));
+        tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("RESIZABLE set to: {}", IsWindowState(FLAG_WINDOW_RESIZABLE)));
         break;
 
     case WindowFlag::VSYNC_HINT:
