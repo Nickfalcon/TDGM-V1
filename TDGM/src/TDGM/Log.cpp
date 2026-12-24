@@ -104,29 +104,29 @@ std::string tdgm::log::LogToString(LogLevel level)
     return "UNKOWN";
 }
 
-static const char* LevelColour(tdgm::log::LogLevel levels)
+static const char *LevelColour(tdgm::log::LogLevel level)
 {
     using enum tdgm::log::LogLevel;
 
-    switch (levels)
+    switch (level)
     {
-        case TRACE: 
-            return "\033[90m"; // Grey
+    case TRACE:
+        return "\033[90m"; // Grey
 
-        case DEBUG: 
-            return "\033[36m"; // Cyan
+    case DEBUG:
+        return "\033[36m"; // Cyan
 
-        case INFO:    
-            return "\033[32m"; // Green
+    case INFO:
+        return "\033[32m"; // Green
 
-        case WARNING: 
-            return "\033[33m"; // Yellow
-        
-        case ERROR:
-            return "\033[31m"; // Red
+    case WARNING:
+        return "\033[33m"; // Yellow
 
-        case FATAL: 
-            return "\033[97;41m"; // White on red
+    case ERROR:
+        return "\033[31m"; // Red
+
+    case FATAL:
+        return "\033[97;41m"; // White on red
     }
 
     return "";
@@ -143,7 +143,7 @@ void tdgm::log::CallLog(LogLevel level, std::string message, std::source_locatio
         return;
     }
 
-    // Runtime 
+    // Runtime
     const auto now = std::chrono::steady_clock::now();
     const auto elapsed = now - startTime;
     double runtime = std::chrono::duration<double>(elapsed).count();
@@ -154,7 +154,7 @@ void tdgm::log::CallLog(LogLevel level, std::string message, std::source_locatio
 
     std::tm localTime{};
     localtime_s(&localTime, &currentTime);
-    
+
     std::ostringstream timeStream;
     timeStream << std::put_time(&localTime, "%H:%M:%S");
 

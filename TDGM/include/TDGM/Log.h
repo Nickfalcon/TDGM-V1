@@ -5,39 +5,39 @@
 #include <source_location>
 
 namespace tdgm::log
+{
+    inline bool isEnabled = true;
+    extern std::chrono::steady_clock::time_point startTime;
+
+    void Init();
+    double GetRuntime();
+
+    enum class LogOutputOptions
     {
-        inline bool isEnabled = true;
-        extern std::chrono::steady_clock::time_point startTime;
+        CONSOLE,
+        FILE,
+        BOTH
+    };
 
-        void Init();
-        double GetRuntime();
+    inline LogOutputOptions logOutputOptions = LogOutputOptions::BOTH;
 
-        enum class LogOutputOption
-        {
-            CONSOLE,
-            FILE,
-            BOTH
-        };
+    extern std::ofstream logFile;
 
-        inline LogOutputOption logOutputOption = LogOutputOption::BOTH;
+    void Shutdown();
 
-        extern std::ofstream logFile;
+    enum class LogLevel
+    {
+        TRACE,   // For detailed information, to track what the program is doing
+        DEBUG,   // Information useful for diagnosing problems
+        INFO,    // General info about program's operation
+        WARNING, // Potential problem that doesn't prevent continued operation
+        ERROR,   // An operation failed, but the program can continue
+        FATAL    // Critical failure preventing safe program execution
+    };
 
-        void Shutdown();
+    inline LogLevel logLevel = LogLevel::TRACE;
 
-        enum class LogLevel
-        {
-            TRACE, // For detailed information, to track what the program is doing
-            DEBUG, // Infomation useful for diagnosing problems
-            INFO, // General info about program's operation
-            WARNING, // Potential problem that doesn't prevent continued operation
-            ERROR, // An operation failed, but the program can continue
-            FATAL // Critical failure preventing safe program execution
-        };
+    std::string LogToString(LogLevel level);
 
-        inline LogLevel logLevel = LogLevel::TRACE;
-
-        std::string LogToString(LogLevel level);
-
-        void CallLog(LogLevel level, std::string message, std::source_location location = std::source_location::current());
-    }
+    void CallLog(LogLevel level, std::string message, std::source_location location = std::source_location::current());
+}

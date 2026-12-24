@@ -10,26 +10,26 @@ static tdgm::display::ScalingResolution scalingResolution = {1, 1};
 static tdgm::display::DisplayScalingMode currentDisplayScalingMode = tdgm::display::DisplayScalingMode::DIRECT_RENDERING;
 static tdgm::display::ScalingFilter currentScalingFilter = tdgm::display::ScalingFilter::POINT;
 
-static const char* ModeName(tdgm::display::DisplayScalingMode mode)
+static const char *ModeName(tdgm::display::DisplayScalingMode mode)
 {
     using enum tdgm::display::DisplayScalingMode;
 
     switch (mode)
     {
-        case DIRECT_RENDERING:
-          return "DIRECT_RENDERING";
+    case DIRECT_RENDERING:
+        return "DIRECT_RENDERING";
 
-        case FIT_ASPECT_RATIO:
-          return "FIT_ASPECT_RATIO";
+    case FIT_ASPECT_RATIO:
+        return "FIT_ASPECT_RATIO";
 
-        case STRETCH_TO_FILL:
-           return "STRETCH_TO_FILL";
+    case STRETCH_TO_FILL:
+        return "STRETCH_TO_FILL";
 
-        case FILL_AND_CROP:
-             return "FILL_AND_CROP";
+    case FILL_AND_CROP:
+        return "FILL_AND_CROP";
 
-        case INTEGER_SCALING:
-           return "INTEGER_SCALING";
+    case INTEGER_SCALING:
+        return "INTEGER_SCALING";
     }
 
     return "UNKNOWN";
@@ -38,7 +38,7 @@ static const char* ModeName(tdgm::display::DisplayScalingMode mode)
 void tdgm::display::SetDisplayScalingMode(DisplayScalingMode mode)
 {
     TDGM_ASSERT(IsWindowReady(), "Window is not ready");
-    
+
     if (currentDisplayScalingMode == mode)
     {
         return;
@@ -63,7 +63,7 @@ void tdgm::display::SetDisplayScalingMode(DisplayScalingMode mode)
     if (currentDisplayScalingMode == DisplayScalingMode::DIRECT_RENDERING)
     {
         displayRenderTexture = LoadRenderTexture(scalingResolution.width, scalingResolution.height);
-        
+
         if (!IsRenderTextureValid(displayRenderTexture))
         {
             tdgm::log::CallLog(tdgm::log::LogLevel::ERROR, "Failed to create render texture, staying in DIRECT_RENDERING mode");
@@ -109,14 +109,14 @@ void tdgm::display::SetScalingResolution(int width, int height)
         UnloadRenderTexture(displayRenderTexture);
         displayRenderTexture = {};
         displayRenderTexture = LoadRenderTexture(scalingResolution.width, scalingResolution.height);
-        
+
         if (!IsRenderTextureValid(displayRenderTexture))
         {
             tdgm::log::CallLog(tdgm::log::LogLevel::ERROR, "Display render texture invalid, falling back to DIRECT_RENDERING mode");
             SetDisplayScalingMode(DisplayScalingMode::DIRECT_RENDERING);
             return;
         }
-        
+
         SetScalingFilter(currentScalingFilter);
         UpdateScaling(true);
         tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, "Display render texture unloaded and reloaded");
@@ -125,9 +125,8 @@ void tdgm::display::SetScalingResolution(int width, int height)
 
 tdgm::display::ScalingResolution tdgm::display::GetScalingResolution()
 {
-  return scalingResolution;
+    return scalingResolution;
 }
-
 
 // Rectangles for the scaling of the render texture
 static Rectangle sourceRec = {};
@@ -138,26 +137,26 @@ void tdgm::display::SetScalingFilter(ScalingFilter filter)
     tdgm::log::CallLog(tdgm::log::LogLevel::DEBUG, std::format("Scaling filter set to {}", filter == ScalingFilter::POINT ? "POINT" : "BILINEAR"));
     currentScalingFilter = filter;
 
-    if (displayRenderTexture.id == 0 )
+    if (displayRenderTexture.id == 0)
     {
         return;
     }
 
     switch (filter)
     {
-        case ScalingFilter::POINT:
-            SetTextureFilter(displayRenderTexture.texture, TEXTURE_FILTER_POINT);
-            break;
-        
-        case ScalingFilter::BILINEAR:
-            SetTextureFilter(displayRenderTexture.texture, TEXTURE_FILTER_BILINEAR);
-            break;
+    case ScalingFilter::POINT:
+        SetTextureFilter(displayRenderTexture.texture, TEXTURE_FILTER_POINT);
+        break;
+
+    case ScalingFilter::BILINEAR:
+        SetTextureFilter(displayRenderTexture.texture, TEXTURE_FILTER_BILINEAR);
+        break;
     }
 }
 
 tdgm::display::ScalingFilter tdgm::display::GetScalingFilter()
 {
-  return currentScalingFilter;
+    return currentScalingFilter;
 }
 
 void tdgm::display::UpdateScaling(bool forceUpdate)
@@ -167,52 +166,50 @@ void tdgm::display::UpdateScaling(bool forceUpdate)
         sourceRec = {0, 0, static_cast<float>(displayRenderTexture.texture.width), -static_cast<float>(displayRenderTexture.texture.height)};
         switch (currentDisplayScalingMode)
         {
-            case tdgm::display::DisplayScalingMode::DIRECT_RENDERING: // Renders directly to the window (the defult option)
-            {
+        case tdgm::display::DisplayScalingMode::DIRECT_RENDERING: // Renders directly to the window (the default option)
+        {
+        }
+        break;
 
-            }
-            break;
+        case tdgm::display::DisplayScalingMode::FILL_AND_CROP: // Fills the window, cropping excess content
+        {
 
-            case tdgm::display::DisplayScalingMode::FILL_AND_CROP: // Fills the window, cropping excess content
-            {
-                
-                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
-                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+            float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+            float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
 
-                float maxScale = std::max(scaleX, scaleY);
+            float maxScale = std::max(scaleX, scaleY);
 
-                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * maxScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * maxScale) / 2, static_cast<float>(displayRenderTexture.texture.width * maxScale), static_cast<float>(displayRenderTexture.texture.height * maxScale)};
-            
-            }
-            break;
+            destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * maxScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * maxScale) / 2, static_cast<float>(displayRenderTexture.texture.width * maxScale), static_cast<float>(displayRenderTexture.texture.height * maxScale)};
+        }
+        break;
 
-            case tdgm::display::DisplayScalingMode::FIT_ASPECT_RATIO: // Fits the image while preserving aspect ratio (letterboxing)
-            {
-                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
-                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+        case tdgm::display::DisplayScalingMode::FIT_ASPECT_RATIO: // Fits the image while preserving aspect ratio (letterboxing)
+        {
+            float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+            float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
 
-                float minScale = std::min(scaleX, scaleY);
+            float minScale = std::min(scaleX, scaleY);
 
-                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
-            }
-            break;
+            destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
+        }
+        break;
 
-            case tdgm::display::DisplayScalingMode::INTEGER_SCALING: // Scales using whole-number multipliers
-            {
-                float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
-                float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
+        case tdgm::display::DisplayScalingMode::INTEGER_SCALING: // Scales using whole-number multipliers
+        {
+            float scaleX = static_cast<float>(GetScreenWidth()) / displayRenderTexture.texture.width;
+            float scaleY = static_cast<float>(GetScreenHeight()) / displayRenderTexture.texture.height;
 
-                int minScale = std::max(1, static_cast<int>(std::min(scaleX, scaleY)));
+            int minScale = std::max(1, static_cast<int>(std::min(scaleX, scaleY)));
 
-                destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
-            }
-            break;
+            destRec = {(static_cast<float>(GetScreenWidth()) - displayRenderTexture.texture.width * minScale) / 2, (static_cast<float>(GetScreenHeight()) - displayRenderTexture.texture.height * minScale) / 2, static_cast<float>(displayRenderTexture.texture.width * minScale), static_cast<float>(displayRenderTexture.texture.height * minScale)};
+        }
+        break;
 
-            case tdgm::display::DisplayScalingMode::STRETCH_TO_FILL: // Stretches the image to fill the window
-            {
-                destRec = {0, 0, static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())};
-            }
-            break;
+        case tdgm::display::DisplayScalingMode::STRETCH_TO_FILL: // Stretches the image to fill the window
+        {
+            destRec = {0, 0, static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())};
+        }
+        break;
         }
     }
     else
@@ -227,7 +224,7 @@ void tdgm::display::BeginScaling()
     {
         return;
     }
-    
+
     BeginTextureMode(displayRenderTexture);
     ClearBackground(BLANK);
 }

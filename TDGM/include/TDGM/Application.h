@@ -10,7 +10,7 @@ namespace tdgm
 {
     enum class WindowFlag
     {
-        RESIZEABLE,
+        RESIZABLE,
         FULLSCREEN,
         BORDERLESS_WINDOWED,
         VSYNC_HINT
@@ -29,23 +29,24 @@ namespace tdgm
         DefaultWindowSettings defaultWindowSettings;
 
     public:
-        explicit Application(int winX, int winY, std::string winName)
+        explicit Application(int winWidth, int winHeight, std::string winTitle)
         {
-            defaultWindowSettings.winWidth = winX;
-            defaultWindowSettings.winHeight = winY;
-            defaultWindowSettings.winTitle = winName;
+            defaultWindowSettings.winWidth = winWidth;
+            defaultWindowSettings.winHeight = winHeight;
+            defaultWindowSettings.winTitle = winTitle;
         }
         ~Application() = default;
-        
+
     private:
-        bool isResizeable = false, isFullscreen = false, isBorderlessWindowed = false, isVsyncHint = false;
+        bool isFullscreen = false, isBorderlessWindowed = false;
 
         inline static bool shouldExit = false;
+
     public:
         void Start();
         void Enter();
         static void Exit();
 
         void SetWindowFlag(WindowFlag flag, bool toggle);
-    };    
+    };
 }

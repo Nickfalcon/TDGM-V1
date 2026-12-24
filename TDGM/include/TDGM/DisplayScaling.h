@@ -11,9 +11,9 @@ namespace tdgm::display
         INTEGER_SCALING
     };
 
-    void SetDisplayScalingMode(DisplayScalingMode disSM);
+    void SetDisplayScalingMode(DisplayScalingMode mode);
     DisplayScalingMode GetDisplayScalingMode();
-    
+
     struct ScalingResolution
     {
         int width;
@@ -25,7 +25,7 @@ namespace tdgm::display
 
     enum class ScalingFilter
     {
-        POINT, // Good for pixel art games
+        POINT,   // Good for pixel art games
         BILINEAR // Good for standard 2D / 3D games
     };
 
@@ -36,5 +36,5 @@ namespace tdgm::display
     void BeginScaling();
     void EndScaling();
 
-    void ShutDownScaling();
+    void ShutdownScaling();
 }
