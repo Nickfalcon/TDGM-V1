@@ -50,6 +50,10 @@ target_include_directories(imgui PUBLIC
 # rlImGui
 add_library(rlimgui STATIC
     thirdparty/rlImGui/rlImGui.cpp
+		thirdparty/imgui/imgui_demo.cpp
+    thirdparty/imgui/imgui_draw.cpp
+    thirdparty/imgui/imgui_tables.cpp
+    thirdparty/imgui/imgui_widgets.cpp
 )
 
 target_include_directories(rlimgui PUBLIC

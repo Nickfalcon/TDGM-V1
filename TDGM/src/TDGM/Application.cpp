@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include "TDGM/Application.h"
 #include "TDGM/DisplayScaling.h"
+#include "rlImGui.h"
 
 void tdgm::Application::Start()
 {
@@ -12,6 +13,9 @@ void tdgm::Application::Start()
     InitWindow(defaultWindowSettings.winWidth, defaultWindowSettings.winHeight, defaultWindowSettings.winTitle.c_str());
 
     TDGM_ASSERT(IsWindowReady(), "Failed to initialize the application window");
+    
+    rlImGuiSetup(true);
+    
     tdgm::log::CallLog(tdgm::log::LogLevel::INFO, std::format("Application has been started and log has been initialized with window size: {}x{}, named: {}", defaultWindowSettings.winWidth, defaultWindowSettings.winHeight, defaultWindowSettings.winTitle));
 }
 void tdgm::Application::Enter()
@@ -37,16 +41,24 @@ void tdgm::Application::Enter()
         tdgm::display::BeginScaling();
 
         // Game drawing
+        rlImGuiBegin();
         RenderApp();
 
         // Finish scaling
         tdgm::display::EndScaling();
+
+        RenderOutOfScaling(); // Renders out of the scaling modes
+        rlImGuiEnd();
+
         EndDrawing();
     }
 
     tdgm::log::CallLog(tdgm::log::LogLevel::INFO, "Application shutting down");
 
     tdgm::display::ShutdownScaling();
+
+    rlImGuiShutdown(); // Shutdown imgui
+
     CloseWindow();
     tdgm::log::Shutdown();
 }
