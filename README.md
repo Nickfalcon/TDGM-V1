@@ -14,9 +14,19 @@ TDGM is a lightweight 2D starter framework built on raylib, written in C++20. It
 
 - Assertions with an error dialog on Windows
 
+## Documentation
+
+TDGM uses obsidian for documentation, open 'Docs' folder with obsidian or view individual files:
+
+- [Decision Log](Docs/Decision%20Log.md)
+- [Display Scaling](Docs/Display%20Scaling.md)
+- [To Do](Docs/To%20Do.md)
+
 ## Building
 
 Needs CMake and a C++20 compiler with std::format. Built and tested on Windows.
+
+`cd TDGM`
 
 `cmake -B build`
 
@@ -24,7 +34,7 @@ Needs CMake and a C++20 compiler with std::format. Built and tested on Windows.
 
 ## Usage
 
-In `src/Main.cpp`:
+In `TDGM/src/Main.cpp`:
 
 ```cpp
 tdgm::Application game(1920, 1080, "My Game");
@@ -36,9 +46,7 @@ tdgm::display::SetDisplayScalingMode(tdgm::display::DisplayScalingMode::FIT_ASPE
 game.Enter();
 ```
 
-
-
-In `src/Game.cpp`, define your game:
+In `TDGM/src/Game.cpp`, define your game:
 
 ```cpp
 void UpdateApp() { /* input and logic */ }
