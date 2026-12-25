@@ -1,7 +1,11 @@
 #pragma once
 
+#include "raylib.h"
+
 namespace tdgm::display
 {
+    Vector2 GetScaledMousePosition();
+
     enum class DisplayScalingMode
     {
         DIRECT_RENDERING,

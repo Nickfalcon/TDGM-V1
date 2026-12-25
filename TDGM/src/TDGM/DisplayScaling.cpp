@@ -248,3 +248,15 @@ void tdgm::display::ShutdownScaling()
         displayRenderTexture = {};
     }
 }
+
+Vector2 tdgm::display::GetScaledMousePosition()
+{
+    Vector2 mouse = GetMousePosition();
+
+    if (currentDisplayScalingMode == DisplayScalingMode::DIRECT_RENDERING || destRec.width <= 0 || destRec.height <= 0)
+    {
+        return mouse;
+    }
+
+    return {(mouse.x - destRec.x) * displayRenderTexture.texture.width / destRec.width, (mouse.y - destRec.y) * displayRenderTexture.texture.height / destRec.height};
+}
