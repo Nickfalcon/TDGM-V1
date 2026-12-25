@@ -16,6 +16,8 @@ TDGM is a lightweight 2D starter framework built on raylib, written in C++20. It
 
 - Dear ImGui integration through rlImGui
 
+- Mouse position converted to game coordinates
+
 ## Documentation
 
 TDGM uses obsidian for documentation, open 'Docs' folder with obsidian or view individual files:
