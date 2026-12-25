@@ -14,6 +14,8 @@ TDGM is a lightweight 2D starter framework built on raylib, written in C++20. It
 
 - Assertions with an error dialog on Windows
 
+- Dear ImGui intergration through rlImGui
+
 ## Documentation
 
 TDGM uses obsidian for documentation, open 'Docs' folder with obsidian or view individual files:
@@ -56,3 +58,10 @@ void RenderOutOfScaling() { /* UI and ImGui, drawn at window resolution */ }
 ```
 
 Call `tdgm::Application::Exit()` to quit.
+
+## Credits
+
+- CMake setup based on [raylibCmakeSetup](https://github.com/meemknight/raylibCmakeSetup) by meemknight (Low Level Game Dev)
+- [raylib](https://github.com/raysan5/raylib)
+- [Dear ImGui](https://github.com/ocornut/imgui)
+- [rlImGui](https://github.com/raylib-extras/rlImGui)
