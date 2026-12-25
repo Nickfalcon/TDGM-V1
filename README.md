@@ -18,6 +18,7 @@ TDGM is a lightweight 2D starter framework built on raylib, written in C++20. It
 
 TDGM uses obsidian for documentation, open 'Docs' folder with obsidian or view individual files:
 
+- [Getting Started](Docs/Getting%20Started/1.%20Setup.md)
 - [Decision Log](Docs/Decision%20Log.md)
 - [Display Scaling](Docs/Display%20Scaling.md)
 - [To Do](Docs/To%20Do.md)
