@@ -25,3 +25,6 @@ Makefile
 
 # Temp Files
 .tmp
+
+# Obsidian
+.obsidian/

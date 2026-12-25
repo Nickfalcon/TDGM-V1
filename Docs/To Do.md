@@ -1,0 +1,8 @@
+- [x] Add render scaling modes
+- [x] Add Logs and Asserts
+- [x] Move game functions to Game.cpp
+- [x] Get RenderOutOfScaling and ImGui working
+- [ ] Test on Linux and MacOS
+- [ ] Make some test games
+- [ ] Add more features
+- [ ] Custom physics engine
