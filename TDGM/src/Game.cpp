@@ -19,5 +19,6 @@ void RenderApp()
 
 void RenderOutOfScaling()
 {
-   ImGui::ShowDemoWindow();
+  // Demo window can be deleted, just used as a test
+  ImGui::ShowDemoWindow();
 }

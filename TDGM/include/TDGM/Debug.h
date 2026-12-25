@@ -8,8 +8,7 @@ namespace tdgm::debug
   void Assert(const char *condition, const char *message, const char *file, int line);
 }
 
-// TDGM assert macro --- i have no idea how this works :(
-
+// Reports the condition, file and line, then aborts if teh condition is true
 #define TDGM_ASSERT(condition, message)                             \
   do                                                                \
   {                                                                 \
