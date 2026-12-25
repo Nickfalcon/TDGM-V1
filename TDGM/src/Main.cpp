@@ -1,4 +1,3 @@
-#include <iostream>
 #include "TDGM/Application.h"
 #include "raylib.h"
 

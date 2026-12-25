@@ -14,7 +14,7 @@ TDGM is a lightweight 2D starter framework built on raylib, written in C++20. It
 
 - Assertions with an error dialog on Windows
 
-- Dear ImGui intergration through rlImGui
+- Dear ImGui integration through rlImGui
 
 ## Documentation
 
