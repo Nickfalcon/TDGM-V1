@@ -28,3 +28,6 @@ Makefile
 
 # Obsidian
 .obsidian/
+
+# ImGui
+imgui.ini
